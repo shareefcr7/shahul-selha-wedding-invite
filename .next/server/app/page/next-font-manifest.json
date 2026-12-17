@@ -1,0 +1,16 @@
+{
+  "pages": {},
+  "app": {
+    "[project]/src/app/page": [
+      "static/media/bff24dc14ce4541e-s.p.1mou8v493x-u7.woff2",
+      "static/media/b4416af7d770c10a-s.p.1zf0xf1cyi65q.woff2",
+      "static/media/42b34334b62e1e5a-s.p.3rqg0w444aekk.woff2",
+      "static/media/01d6212a423b17a1-s.p.1pvupmngxrt5z.woff2",
+      "static/media/6f3ab718e3727c1a-s.p.3huc2loe0ie8a.woff2",
+      "static/media/4bd950c905cec094-s.p.2cu9iw-l3ih8o.woff2",
+      "static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2"
+    ]
+  },
+  "appUsingSizeAdjust": true,
+  "pagesUsingSizeAdjust": false
+}
