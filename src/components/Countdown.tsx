@@ -30,11 +30,11 @@ export default function Countdown() {
   const arrived = now !== null && now >= target;
 
   return (
-    <section id="countdown" className="relative overflow-hidden border-y border-ink/10 bg-white px-5 py-16 md:py-24">
-      <SectionTitle eyebrow="Counting the moments" title="Until the Celebration" />
+    <section id="countdown" className="relative overflow-hidden bg-night px-5 py-12 text-cream md:py-20">
+      <SectionTitle eyebrow="Counting the moments" title="Until the Celebration" dark />
 
       {arrived ? (
-        <p className="text-center text-ink font-script text-5xl">Today is the day — Alhamdulillah!</p>
+        <p className="text-center font-script text-5xl text-cream">Today is the day — Alhamdulillah!</p>
       ) : (
         <div className="relative mx-auto grid max-w-3xl grid-cols-4 gap-2 sm:gap-5">
           {Object.entries(parts).map(([label, value], i) => (
@@ -44,18 +44,18 @@ export default function Countdown() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: "some" }}
               transition={{ delay: i * 0.12, duration: 0.8 }}
-              className="rounded-2xl border border-ink/15 bg-cream"
+              className="rounded-2xl border border-gold/30 bg-white/[0.03]"
             >
               <div className="flex aspect-[4/5] flex-col items-center justify-center">
                 <motion.span
                   key={value}
                   initial={{ opacity: 0, y: -8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  className="text-ink font-serif text-3xl font-semibold tabular-nums sm:text-6xl"
+                  className="font-serif text-3xl font-semibold tabular-nums text-cream sm:text-6xl"
                 >
                   {now === null ? "--" : String(value).padStart(2, "0")}
                 </motion.span>
-                <span className="mt-1 font-caps text-[8px] tracking-[0.2em] text-accent sm:text-xs sm:tracking-[0.3em]">
+                <span className="mt-1 font-caps text-[8px] tracking-[0.2em] text-gold sm:text-xs sm:tracking-[0.3em]">
                   {label}
                 </span>
               </div>
@@ -65,14 +65,14 @@ export default function Countdown() {
       )}
 
       <div className="relative mt-10 text-center md:mt-12">
-        <p className="font-serif text-lg italic text-ink/90">
+        <p className="font-serif text-lg italic text-cream/90">
           {wedding.dateLabel} · {wedding.timeLabel}
         </p>
         <a
           href={CALENDAR_LINK}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-ink px-7 py-3 font-caps text-xs tracking-[0.25em] text-cream transition hover:bg-ink-soft"
+          className="btn btn-gold mt-6"
         >
           <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.5">
             <rect x="3" y="5" width="18" height="16" rx="2" />

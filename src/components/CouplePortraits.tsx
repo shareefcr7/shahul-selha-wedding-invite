@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { useRef } from "react";
 import { BRIDE_SINGLE_IMAGE, GROOM_SINGLE_IMAGE, wedding } from "@/config/weddingData";
-import { Divider, SectionTitle } from "./Ornaments";
+import { Divider, SectionTitle, WeddingBackdrop } from "./Ornaments";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -55,9 +55,10 @@ function ArchPortrait({
       whileHover={{ y: -6 }}
       className="group mx-auto w-full max-w-[17rem] text-center sm:max-w-[19rem]"
     >
-      <motion.div className="will-change-transform" style={{ y: frameY }}>
+      <motion.div className="relative will-change-transform" style={{ y: frameY }}>
+        <WeddingBackdrop className="-left-16 -top-10 h-[calc(100%+5rem)] w-[calc(100%+8rem)]" />
         {/* Arch: ink hairline, cream gap, inner hairline */}
-        <div className="rounded-t-full border border-ink/70 p-2 shadow-[0_16px_40px_rgba(17,17,17,0.10)]">
+        <div className="relative z-10 rounded-t-full bg-silk border border-ink/70 p-2 shadow-[0_16px_40px_rgba(17,17,17,0.10)]">
           <div
             className="relative aspect-[3/4] overflow-hidden rounded-t-full border border-ink/20 bg-cream"
             style={{ perspective: 900 }}
@@ -90,7 +91,7 @@ function ArchPortrait({
 
 export default function CouplePortraits() {
   return (
-    <section className="relative overflow-hidden bg-cream px-6 py-16 md:py-24">
+    <section className="relative overflow-hidden bg-silk px-6 py-12 md:py-20">
       <SectionTitle eyebrow="The Blessed Union" title="Bride & Groom" />
       <div className="relative mx-auto grid max-w-4xl items-start gap-6 md:grid-cols-[1fr_auto_1fr] md:gap-8">
         <ArchPortrait src={GROOM_SINGLE_IMAGE} role="The Groom" name={wedding.groom.name} detail={wedding.groom.detail} delay={0} />

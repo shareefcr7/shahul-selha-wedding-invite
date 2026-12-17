@@ -1,10 +1,13 @@
 @import "tailwindcss";
 
 @theme {
-  --color-cream: #faf7f2;
-  --color-ink: #111111;
-  --color-ink-soft: #222222;
-  --color-accent: #7a6234; /* muted dark gold: eyebrows, small marks only (~5.4:1 on cream) */
+  --color-cream: #fbf8f3; /* warm ivory surface */
+  --color-silk: #f3ede2; /* soft silk cream surface */
+  --color-ink: #121212; /* text on light */
+  --color-ink-soft: #2a2a2a;
+  --color-night: #111111; /* dark spotlight surface */
+  --color-accent: #7a6234; /* muted gold on light (~5.4:1 on ivory) */
+  --color-gold: #c9a96a; /* muted gold on dark (~8:1 on night) */
 
   --font-arabic: var(--font-amiri);
   --font-script: var(--font-great-vibes);
@@ -25,11 +28,53 @@ body {
   overflow-x: hidden;
 }
 
-/* Hairline rule used in dividers */
+/* Hairline rule used in dividers; takes the parent's text colour */
 .hairline {
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(17, 17, 17, 0.35), transparent);
+  background: linear-gradient(90deg, transparent, currentColor, transparent);
+  opacity: 0.6;
 }
+
+/* Tactile buttons: 48px touch target, fine gold rim, soft top sheen, press feedback.
+   Uses the standalone `translate` / `scale` properties so it never fights Framer Motion's inline `transform`. */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 48px;
+  padding: 0 1.75rem;
+  border-radius: 9999px;
+  font-family: var(--font-caps);
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  transition: translate 0.2s ease, scale 0.15s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+}
+.btn:hover { translate: 0 -1px; }
+.btn:active { translate: 0 0; scale: 0.97; }
+.btn:focus-visible { outline: 2px solid var(--color-gold); outline-offset: 3px; }
+
+.btn-primary {
+  color: var(--color-cream);
+  background: linear-gradient(180deg, #2c2c2c 0%, #121212 100%);
+  box-shadow: inset 0 0 0 1px rgba(201, 169, 106, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 6px 18px rgba(17, 17, 17, 0.18);
+}
+.btn-primary:hover { box-shadow: inset 0 0 0 1px rgba(201, 169, 106, 0.95), inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 10px 24px rgba(17, 17, 17, 0.24); }
+
+.btn-gold {
+  color: var(--color-night);
+  background: linear-gradient(180deg, #dcc394 0%, #c9a96a 55%, #b39257 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45), inset 0 0 0 1px rgba(122, 98, 52, 0.4), 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+
+.btn-outline {
+  color: var(--color-ink);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: inset 0 0 0 1px rgba(122, 98, 52, 0.55);
+}
+.btn-outline:hover { background: rgba(255, 255, 255, 0.85); }
 
 /* Bismillah stroke reveal */
 .stroke-reveal {

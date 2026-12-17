@@ -1,21 +1,59 @@
 "use client";
 
-import { motion } from "framer-motion";
+import { motion, useReducedMotion } from "framer-motion";
 import { wedding } from "@/config/weddingData";
 import { Divider, FloralCorner, Garland, fadeUp } from "./Ornaments";
 
+/** Slow, low-opacity light behind the invitation text: breathing glow, a turning geometric rosette and an occasional light sweep. */
+function HeroAmbient() {
+  const still = useReducedMotion();
+  return (
+    <div aria-hidden className="pointer-events-none absolute inset-0 z-0 flex items-center justify-center overflow-hidden">
+      <motion.div
+        className="absolute aspect-square w-[min(120vw,720px)] rounded-full"
+        style={{ background: "radial-gradient(circle, rgba(201,169,106,0.22) 0%, rgba(201,169,106,0.08) 40%, transparent 68%)" }}
+        animate={still ? undefined : { opacity: [0.65, 1, 0.65], scale: [0.96, 1.04, 0.96] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+      />
+      <motion.svg
+        viewBox="-100 -100 200 200"
+        className="absolute aspect-square w-[min(115vw,660px)] text-accent opacity-[0.09]"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="0.35"
+        animate={still ? undefined : { rotate: 360 }}
+        transition={{ duration: 240, repeat: Infinity, ease: "linear" }}
+      >
+        {[0, 22.5, 45, 67.5].map((a) => (
+          <rect key={a} x="-62" y="-62" width="124" height="124" transform={`rotate(${a})`} />
+        ))}
+        <circle r="88" />
+        <circle r="44" />
+        <circle r="96" strokeDasharray="1 3" />
+      </motion.svg>
+      <motion.div
+        className="absolute inset-y-0 left-0 w-1/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/45 to-transparent"
+        initial={{ x: "-120%", opacity: 0 }}
+        animate={still ? undefined : { x: ["-120%", "320%"], opacity: [0, 1, 0] }}
+        transition={{ duration: 5, repeat: Infinity, repeatDelay: 7, ease: "easeInOut" }}
+      />
+    </div>
+  );
+}
+
 export default function HeroSection({ start }: { start: boolean }) {
   return (
-    <section className="bg-cream relative flex min-h-dvh items-center justify-center overflow-hidden px-6 pb-28 pt-28 sm:pb-32 sm:pt-36">
+    <section className="relative flex min-h-dvh items-center justify-center overflow-hidden bg-cream px-6 pb-16 pt-24 sm:pb-24 sm:pt-32">
+      <HeroAmbient />
       <Garland />
-      <FloralCorner className="left-7 top-7 sm:left-12 sm:top-12" />
-      <FloralCorner className="right-7 top-7 sm:right-12 sm:top-12" flip="scaleX(-1)" />
-      <FloralCorner className="bottom-7 left-7 sm:bottom-12 sm:left-12" flip="scaleY(-1)" />
-      <FloralCorner className="bottom-7 right-7 sm:bottom-12 sm:right-12" flip="scale(-1,-1)" />
+      <FloralCorner className="text-accent left-7 top-7 sm:left-12 sm:top-12" />
+      <FloralCorner className="text-accent right-7 top-7 sm:right-12 sm:top-12" flip="scaleX(-1)" />
+      <FloralCorner className="text-accent bottom-7 left-7 sm:bottom-12 sm:left-12" flip="scaleY(-1)" />
+      <FloralCorner className="text-accent bottom-7 right-7 sm:bottom-12 sm:right-12" flip="scale(-1,-1)" />
 
       {/* Double hairline frame */}
-      <div aria-hidden className="pointer-events-none absolute inset-4 rounded-sm border border-ink/25 sm:inset-8" />
-      <div aria-hidden className="pointer-events-none absolute inset-6 rounded-sm border border-ink/10 sm:inset-10" />
+      <div aria-hidden className="pointer-events-none absolute inset-4 rounded-sm border border-accent/50 sm:inset-8" />
+      <div aria-hidden className="pointer-events-none absolute inset-6 rounded-sm border border-accent/20 sm:inset-10" />
 
       {start && (
         <motion.div
@@ -55,8 +93,8 @@ export default function HeroSection({ start }: { start: boolean }) {
 
           <motion.h1
             variants={{
-              hidden: { opacity: 0, scale: 0.85, filter: "blur(8px)" },
-              show: { opacity: 1, scale: 1, filter: "blur(0px)", transition: { duration: 1.6, ease: [0.22, 1, 0.36, 1] } },
+              hidden: { opacity: 0, scale: 0.94 },
+              show: { opacity: 1, scale: 1, transition: { duration: 1.4, ease: [0.22, 1, 0.36, 1] } },
             }}
             className="mt-6 font-script leading-none sm:mt-8"
           >
